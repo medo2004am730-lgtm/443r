@@ -1,0 +1,47 @@
+DIGITAL MIND AI — Gemini + Vercel
+================================
+1. احذف مفتاح Gemini الذي انكشف سابقاً من Google AI Studio وأنشئ مفتاحاً جديداً.
+   لا تضع أي مفتاح Gemini في ملفات JavaScript أو GitHub أو في المحادثة.
+2. احتفظ بنسخة احتياطية من مشروعك. فك ضغط هذه النسخة في مجلد مستقل.
+   افتح مجلد Digital-Mind-Gemini في VS Code. لا تحذف قاعدة البيانات أو حسابات الطلبة.
+3. أنشئ حساباً في https://vercel.com/signup واستخدم Hobby إذا كان المشروع شخصياً غير تجاري.
+   من Terminal في VS Code:
+   cd gemini-server
+   npx.cmd vercel login
+   npx.cmd vercel --prod
+   اختر إنشاء مشروع جديد، مثلاً digital-mind-gemini، والمجلد الحالي ./، وFramework: Other.
+   لا تحتاج إلى Build Command أو Output Directory مخصص.
+4. بعد إنشاء المشروع، أضف المفتاح الجديد في Vercel كمتغير بيئة سري:
+   npx.cmd vercel env add GEMINI_API_KEY production
+   الصق المفتاح الجديد عند طلب القيمة، وليس ضمن الأمر.
+   ثم:
+   npx.cmd vercel env add FIREBASE_WEB_API_KEY production
+   الصق قيمة apiKey الخاصة بمشروع Firebase من firebase-config.js (ليست مفتاح Gemini).
+   إذا أردت يمكن ضبط GEMINI_MODEL في Vercel؛ الافتراضي gemini-3.5-flash-lite.
+   تأكد من أن حساب Gemini يملك حصة مجانية لهذا النموذج من AI Studio.
+   أعد النشر:
+   npx.cmd vercel --prod
+5. انسخ عنوان Production من Vercel. افتح عنوانه مع /api/ask:
+   https://YOUR-PROJECT.vercel.app/api/ask
+   عند النجاح سترى JSON فيه ok:true و configured:true.
+   هذا يثبت الاتصال ووجود المتغيرات فقط، وليس نجاح توليد الإجابة.
+6. ارجع إلى مجلد الواجهة:
+   cd ..
+   افتح ai-config.js وضع عنوان Production الحقيقي مع /api/ask داخل AI_ENDPOINT.
+   لا تضف مفتاح API لهذا الملف.
+7. انشر قواعد Firestore الجديدة الضرورية لحد الاستخدام (تحفظ القاعدة الحالية):
+   firebase.cmd deploy --only firestore:rules --project digital-mind-bca38
+   ثم انشر الواجهة:
+   firebase.cmd deploy --only hosting --project digital-mind-bca38
+   ولـ GitHub Pages حدّث ملفات الواجهة المذكورة في README.txt أيضاً، لا مجلد الخادم.
+8. أغلق التطبيق وافتحه من جديد، أو Ctrl+F5. سجل دخولك المعتاد واختبر المساعد.
+   الطالب لا يحتاج حساب Google أو Vercel. كل سؤال يتطلب اتصال إنترنت.
+   حد أولي: 3 طلبات لكل حساب خلال نافذة 60 ثانية؛ إضافة إلى حدود Gemini للمشروع كله.
+   لا تفعّل الفوترة إذا كنت لا تريد دفع مبالغ؛ راقب حصص Firestore وGemini وVercel.
+   المجانية ليست مضمونة بلا حدود؛ قد لا تكفي لجميع الطلبة في وقت واحد.
+   لا ترسل بيانات شخصية أو ملفات سرية أو درجات طلاب إلى Gemini.
+   قراءة PDF نصي فقط، لا استخراج تلقائي من الصور أو PDF الممسوح.
+   نطاق GitHub المسموح: https://medo2004am730-lgtm.github.io
+   إذا تغير نطاق الموقع، أضفه إلى ALLOWED_ORIGINS في Vercel (مفصولاً بفاصلة، دون مسار)، ثم أعد النشر.
+   التغيير لا يتطلب Cloudflare أو شريحة معينة، لكن يعتمد على وصول شبكتك إلى Vercel وFirebase.
+   لم يُنشر هذا التحديث ولم يُختبر مع حساباتك الحية؛ اختبره قبل تعميمه.

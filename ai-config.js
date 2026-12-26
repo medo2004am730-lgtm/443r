@@ -1,0 +1,1 @@
+export const AI_ENDPOINT = 'https://digital-mind-gemini.vercel.app/api/ask';
